@@ -1,0 +1,3 @@
+import { samplePosts } from './data'; import { createAdminClient } from './supabase/admin';
+export async function getPublishedPosts(){if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)return samplePosts;const {data,error}=await createAdminClient().from('posts').select('*').eq('status','published').order('published_at',{ascending:false});return error||!data?.length?samplePosts:data}
+export async function getPublishedPost(slug:string){if(!process.env.NEXT_PUBLIC_SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)return samplePosts.find(p=>p.slug===slug);const {data}=await createAdminClient().from('posts').select('*').eq('slug',slug).eq('status','published').maybeSingle();return data||samplePosts.find(p=>p.slug===slug)}

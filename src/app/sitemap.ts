@@ -1,0 +1,1 @@
+import type { MetadataRoute } from 'next'; import { samplePosts } from '@/src/lib/data'; export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000';return ['','about','services','blog','contact',...samplePosts.map(p=>`blog/${p.slug}`)].map(path=>({url:`${base}/${path}`,lastModified:new Date()}))}

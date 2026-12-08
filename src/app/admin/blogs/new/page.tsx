@@ -1,0 +1,1 @@
+import BlogEditor from "@/src/components/BlogEditor"; export default function NewBlog(){return <div className="admin-shell"><div className="admin-bar"><span>Dr. Prachi · New post</span></div><main className="admin-main"><BlogEditor/></main></div>}

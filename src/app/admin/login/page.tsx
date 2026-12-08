@@ -1,0 +1,2 @@
+import LoginForm from "@/src/components/LoginForm";
+export default function Login(){return <div className="admin-shell"><div className="container" style={{maxWidth:520,paddingTop:100}}><div className="admin-panel"><div className="brand"><span className="brand-mark">PD</span><span>Clinic staff login</span></div><h2 style={{marginTop:30}}>Welcome back.</h2><p>Invite-only access for editors.</p><LoginForm/></div></div></div>}

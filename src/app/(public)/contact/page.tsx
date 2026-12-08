@@ -1,0 +1,3 @@
+import ContactForm from "@/src/components/ContactForm";
+export const metadata = { title: "Contact Us" };
+export default function Contact(){return <div className="container"><section className="page-hero"><span className="eyebrow">Contact us</span><h1>Let’s find a good time to talk.</h1><p>Share a few details and the clinic team will get back to you. Please do not include symptoms or medical records in this form.</p></section><section className="contact-layout section"><div className="contact-box"><h3>Clinic details</h3><p>Phone: editable placeholder<br/>Address: editable placeholder<br/>Hours: editable placeholder</p><p className="form-note">For urgent concerns, please contact local emergency services.</p></div><ContactForm/></section></div>}

@@ -1,0 +1,1 @@
+import BlogEditor from "@/src/components/BlogEditor"; export default async function EditBlog({params}:{params:Promise<{id:string}>}){const {id}=await params;return <div className="admin-shell"><div className="admin-bar"><span>Dr. Prachi · Edit post</span></div><main className="admin-main"><BlogEditor id={id}/></main></div>}

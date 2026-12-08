@@ -1,0 +1,10 @@
+create table if not exists public.posts (id uuid primary key default gen_random_uuid(), title text not null, slug text unique not null, excerpt text not null, content text not null, featured_image_url text, featured_image_alt text, seo_title text, seo_description text, status text not null default 'draft' check (status in ('draft','published')), published_at timestamptz, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+create table if not exists public.enquiries (id uuid primary key default gen_random_uuid(), name text not null, phone text not null, email text, preferred_date date not null, created_at timestamptz not null default now());
+alter table public.posts enable row level security; alter table public.enquiries enable row level security;
+create policy "Published posts are public" on public.posts for select using (status = 'published' or auth.role() = 'authenticated');
+create policy "Staff manage posts" on public.posts for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+create policy "No public enquiry reads" on public.enquiries for select using (false);
+create policy "Service role inserts enquiries" on public.enquiries for insert with check (true);
+insert into storage.buckets (id,name,public) values ('blog-images','blog-images',true) on conflict (id) do nothing;
+create policy "Public read blog images" on storage.objects for select using (bucket_id = 'blog-images');
+create policy "Staff upload blog images" on storage.objects for insert to authenticated with check (bucket_id = 'blog-images');

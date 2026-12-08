@@ -1,0 +1,3 @@
+import { services } from "@/src/lib/data";
+export const metadata = { title: "Services" };
+export default function Services(){return <div className="container"><section className="page-hero"><span className="eyebrow">Services</span><h1>Support for your whole digestive health.</h1><p>Explore the areas of care offered by the clinic. Service descriptions are editable placeholders pending confirmation.</p></section><section className="grid-3 section">{services.map(s=><div className="card" key={s.title}><div className="card-icon">{s.icon}</div><h3>{s.title}</h3><p>{s.text}</p></div>)}</section></div>}
